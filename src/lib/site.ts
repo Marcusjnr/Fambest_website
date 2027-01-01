@@ -1,8 +1,8 @@
 export const site = {
   name: "FamBest",
   tagline: "Quality you can bank on",
-  phone: "+2348062618332",
-  phoneDisplay: "+234 806 261 8332",
+  phone: "+2347059592200",
+  phoneDisplay: "+234 705 959 2200",
   kegLitres: 25,
   url:
     process.env.NEXT_PUBLIC_SITE_URL ??
