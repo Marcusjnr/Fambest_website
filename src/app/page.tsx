@@ -29,8 +29,8 @@ const questions = [
     a: "Close the cap well and keep the keg away from the sun and the cooker. Always use a clean, dry spoon. Water is no friend of palm oil.",
   },
   {
-    q: "Do you have smaller sizes?",
-    a: "Right now we fill 25 litre kegs only. If that is too much for your house, you could share one with your sister or a neighbour. And do tell us the size you want, because that helps us decide what to fill next.",
+    q: "Do you have different sizes?",
+    a: "Yes. Type the size you want in the order form on this page and it will come to us on WhatsApp with the rest of your order. If you are not sure how much your house needs, call us and we will talk it through.",
   },
   {
     q: "Will you deliver to me?",

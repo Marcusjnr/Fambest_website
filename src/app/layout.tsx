@@ -15,7 +15,7 @@ const nunito = Nunito_Sans({
 });
 
 const description =
-  "Pure red palm oil in 25 litre kegs. No dye, no water, nothing mixed in. Order from FamBest by phone or WhatsApp.";
+  "Pure red palm oil from our farm. No dye, no water, nothing mixed in. Order from FamBest by phone or WhatsApp.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),

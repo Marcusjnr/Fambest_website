@@ -12,7 +12,7 @@ npm run build && npm start
 
 | To change | Edit |
 | --- | --- |
-| Phone number, keg size, menu links | `src/lib/site.ts` |
+| Phone number, menu links | `src/lib/site.ts` |
 | Page copy and the questions | `src/app/page.tsx` |
 | Dishes and cooking tips | `src/components/kitchen.tsx` |
 | Order form and WhatsApp message | `src/components/order.tsx` |

@@ -3,7 +3,6 @@ export const site = {
   tagline: "Quality you can bank on",
   phone: "+2347059592200",
   phoneDisplay: "+234 705 959 2200",
-  kegLitres: 25,
   url:
     process.env.NEXT_PUBLIC_SITE_URL ??
     (process.env.VERCEL_PROJECT_PRODUCTION_URL

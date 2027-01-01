@@ -1,8 +1,8 @@
 import { frondLeaves } from "./frond";
 import { logo } from "@/lib/logo-paths";
 
-// The 25 litre keg, wearing the FamBest label.
-export function Keg({ className }: { className?: string }) {
+// A keg wearing the FamBest label. The size only shows once the customer has typed one.
+export function Keg({ className, size }: { className?: string; size?: string }) {
   return (
     <svg viewBox="0 0 220 290" className={className} aria-hidden="true">
       {/* cap */}
@@ -30,13 +30,17 @@ export function Keg({ className }: { className?: string }) {
         <path d={logo.mark.d} fill="#fff" />
       </svg>
       <g textAnchor="middle" fontFamily="var(--font-display)" fontWeight="700">
-        <text x="110" y="183" fontSize="33" fill="#ffe282">
+        <text x="110" y={size ? 183 : 202} fontSize={size ? 33 : 36} fill="#ffe282">
           Palm Oil
         </text>
-        <rect x="74" y="196" width="72" height="42" rx="21" fill="#fff" />
-        <text x="110" y="226" fontSize="25" fill="#01400f">
-          25L
-        </text>
+        {size && (
+          <>
+            <rect x="74" y="196" width="72" height="42" rx="21" fill="#fff" />
+            <text x="110" y="226" fontSize="25" fill="#01400f">
+              {size}
+            </text>
+          </>
+        )}
       </g>
     </svg>
   );

@@ -15,8 +15,20 @@ function place(i: number, shown: number) {
   return { x: i - 3 - (shown - 4) / 2, y: 1 };
 }
 
+// "10", "10l" and "10 litres" all mean the same thing. Anything else is sent as typed.
+function readSize(typed: string) {
+  const text = typed.trim().replace(/\s+/g, " ");
+  const litres = text.match(/^(\d{1,3}(?:\.\d)?) ?(?:l|lt|ltrs?|lit(?:re|er)s?)?\.?$/i)?.[1];
+  if (!litres) return { text, label: undefined };
+  return {
+    text: `${litres} ${Number(litres) === 1 ? "litre" : "litres"}`,
+    label: litres.length < 4 ? `${litres}L` : undefined,
+  };
+}
+
 export function Order() {
   const [count, setCount] = useState(1);
+  const [size, setSize] = useState("");
   const [name, setName] = useState("");
   const [place_, setPlace] = useState("");
   const reduce = useReducedMotion();
@@ -24,10 +36,12 @@ export function Order() {
   const shown = Math.min(count, SHOWN);
   const kegWidth = shown === 1 ? "62cqw" : shown === 2 ? "46cqw" : "32cqw";
   const kegs = `${count} ${count === 1 ? "keg" : "kegs"}`;
+  const wanted = readSize(size);
   const set = (n: number) => setCount(Math.max(1, Math.min(MAX, n)));
 
   const message = [
-    `Hello FamBest, I would like to order ${kegs} of palm oil (${site.kegLitres} litres each).`,
+    `Hello FamBest, I would like to order ${kegs} of palm oil.`,
+    wanted.text && `Size: ${wanted.text}.`,
     name.trim() && `My name is ${name.trim()}.`,
     place_.trim() && `I am in ${place_.trim()}.`,
     "Please send me today’s price and the delivery cost.",
@@ -38,7 +52,7 @@ export function Order() {
   return (
     <div className="wrap relative grid items-center gap-12 py-20 lg:grid-cols-12 lg:py-28">
       <div className="lg:col-span-6">
-        <h2 className="text-h2">Tell us how many kegs you need</h2>
+        <h2 className="text-h2">Tell us how much oil you need</h2>
         <p className="mt-5 max-w-lg text-lead">
           We will reply with today’s price and what it costs to bring it to you. You will know
           everything before you pay for anything.
@@ -81,11 +95,25 @@ export function Order() {
               </button>
             </div>
             <p aria-live="polite" className="font-display text-xl font-semibold text-butter">
-              {kegs}, {(count * site.kegLitres).toLocaleString("en-NG")} litres
+              {kegs}
             </p>
           </div>
 
           <div className="mt-8 grid gap-5 sm:grid-cols-2">
+            <label className="block font-bold sm:col-span-2">
+              What size do you want?
+              <input
+                value={size}
+                onChange={(e) => setSize(e.target.value)}
+                required
+                pattern=".*\S.*"
+                title="Type the size you want, for example 10 litres"
+                placeholder="For example, 10 litres"
+                autoComplete="off"
+                maxLength={80}
+                className="mt-2 block h-13 w-full rounded-xl bg-white px-4 font-normal text-ink placeholder:text-moss"
+              />
+            </label>
             <label className="block font-bold">
               Your name
               <input
@@ -141,7 +169,7 @@ export function Order() {
                   opacity: { duration: 0.16 },
                 }}
               >
-                <Keg className="h-auto w-full" />
+                <Keg className="h-auto w-full" size={wanted.label} />
               </motion.div>
             );
           })}
