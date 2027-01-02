@@ -153,11 +153,6 @@
   }
 }
 
-/* The tracking question waits for the headline, then comes up quietly. */
-.ask {
-  animation: settle 500ms var(--ease-out-strong) 900ms both;
-}
-
 /* Palm fronds move the way they do in light wind. */
 .frond {
   transform-box: view-box;
@@ -225,7 +220,6 @@
   .hero-after,
   .hero-photo,
   .hero-blade,
-  .ask,
   .frond {
     animation: none;
   }

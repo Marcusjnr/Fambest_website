@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Grandstander, Nunito_Sans } from "next/font/google";
 import { Analytics } from "@/components/analytics";
-import { AskToTrack } from "@/components/ask-to-track";
 import { SmoothScroll } from "@/components/smooth-scroll";
 import { site } from "@/lib/site";
 import "./globals.css";
@@ -48,7 +47,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         >
           Skip to content
         </a>
-        <AskToTrack />
         <SmoothScroll />
         <Analytics />
         {children}

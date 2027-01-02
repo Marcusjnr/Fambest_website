@@ -1,9 +1,10 @@
 // Everything that talks to Mixpanel goes through this file.
-// Nothing is loaded, stored or sent until the visitor says yes. See docs/analytics.md.
+// It is on for everyone, unless they turn it off on the privacy page or in their browser settings.
+// See docs/analytics.md.
 import type { Mixpanel } from "mixpanel-browser";
 
 // Set in Vercel, for Production. It is built into the page, so a change needs a new deployment.
-// Without it the visitor is not asked and nothing is tracked.
+// Without it nothing is tracked.
 const TOKEN = process.env.NEXT_PUBLIC_MIXPANEL_TOKEN ?? "";
 const API_HOST = process.env.NEXT_PUBLIC_MIXPANEL_HOST ?? "https://api-eu.mixpanel.com";
 
@@ -14,7 +15,7 @@ const CHOICE_KEY = "fambest-tracking";
 const VISIT_KEY = "fambest-visit";
 
 export type Props = Record<string, string | number | boolean | string[] | undefined>;
-export type Choice = "yes" | "no" | "unasked" | "unavailable";
+export type Choice = "yes" | "no" | "unavailable";
 
 let mixpanel: Mixpanel | undefined;
 let loading = false;
@@ -22,7 +23,7 @@ let waiting: { name: string; props: Props; now: boolean }[] = [];
 let landing: Props | undefined;
 const listeners = new Set<() => void>();
 
-/* Consent */
+/* On or off */
 
 function token() {
   const host = window.location.hostname;
@@ -30,7 +31,7 @@ function token() {
   return isPreview ? "" : TOKEN;
 }
 
-// A browser set to "do not track" has already answered, so we don't ask.
+// A browser set to "do not track" has already said no.
 function saidNoInBrowser() {
   const nav = navigator as Navigator & { globalPrivacyControl?: boolean };
   return nav.doNotTrack === "1" || nav.globalPrivacyControl === true || nav.webdriver === true;
@@ -59,8 +60,7 @@ let pageChoice: Choice | undefined;
 export function getChoice(): Choice {
   if (!token() || saidNoInBrowser()) return "unavailable";
   if (pageChoice) return pageChoice;
-  const saved = read(local, CHOICE_KEY);
-  return saved === "yes" || saved === "no" ? saved : "unasked";
+  return read(local, CHOICE_KEY) === "no" ? "no" : "yes";
 }
 
 export function subscribe(listener: () => void) {
@@ -69,14 +69,12 @@ export function subscribe(listener: () => void) {
 }
 
 export function choose(choice: "yes" | "no") {
-  const before = getChoice();
-  if (before === "unavailable") return;
+  if (getChoice() === "unavailable") return;
   pageChoice = choice;
   write(local, CHOICE_KEY, choice);
   if (choice === "yes") {
     if (mixpanel?.has_opted_out_tracking()) mixpanel.opt_in_tracking({ track: () => {} });
     else if (!mixpanel) forget({ andStopMark: true });
-    if (before !== "yes") track("tracking_accepted", { seconds_on_page: secondsOnPage() });
     void load();
   } else {
     waiting = [];

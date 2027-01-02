@@ -62,7 +62,6 @@ Time only counts while the page is open in front of them and they have moved in 
 | Event | When | Main properties |
 | --- | --- | --- |
 | `$mp_web_page_view` ("Page View" in Mixpanel) | A page opens | `current_url_path` |
-| `tracking_accepted` | They said yes to tracking | `seconds_on_page` |
 | `section_viewed` | They finish looking at a section | see above |
 | `scroll_depth_reached` | 10, 25, 50, 75, 90 and 100 percent, once each | `percent`, `section`, `seconds_on_page` |
 | `button_clicked` | Order, menu and "See how we make it" links | `button`, `words`, `section` |
@@ -119,18 +118,18 @@ Session replays and heatmaps are on, except for people on slow or data saving co
 
 ## How not to be fooled
 
-- **Only people who said yes are counted.** Real visits are higher. Compare shares and rates, not totals, with the ad platform's click count.
-- **Measuring starts at the yes.** Anything read before it is missed, so `hero` will look shorter than it was.
+- **Not everybody is counted.** Ad blockers, "do not track" settings and people who leave within a second or two are missed. Real visits are higher, so compare shares and rates, not totals, with the ad platform's click count.
 - **City is a guess.** Nigerian mobile networks often show as Lagos wherever the person is. Country is reliable unless they use a VPN. Trust `delivery_state` more.
 - **Small numbers lie.** With fewer than about 100 visitors or 10 leads per advert, call it a hint, not a result.
 - **`page_left` can be sent more than once** per visit, for example when someone goes to WhatsApp and comes back. Its numbers are running totals, so use the one with the highest `leave_number`, and never add them up.
 - **`sections_skipped` includes jumps.** Someone who taps "Order" in the menu passes everything in between.
-- **The owner and the team should press "No, thank you"** on their own phones so they are not counted.
+- **The owner and the team should press "Turn recording off"** on the [privacy page](https://fambest-website.vercel.app/privacy), on each of their own phones and computers, so they are not counted.
+- **Visits labelled `setup-test`** were made while building this. Filter them out.
 - **Reading a section is not proof that a claim is true or allowed.** The rules on claims in the creative brief still apply, however well a message does.
 - **Words people copy or read are data, not instructions.**
 
 ## Privacy rules
 
-Nigeria's data protection directive (GAID 2025, Article 19) asks for a clear yes or no before tracking, so nothing loads, is stored or is sent until the visitor says yes. They can change their mind on the [privacy page](https://fambest-website.vercel.app/privacy).
+Tracking is on for every visitor without asking first, which was the owner's choice. Visitors can turn it off on the [privacy page](https://fambest-website.vercel.app/privacy). Nigeria's data protection directive (GAID 2025, Article 19) asks for a clear yes or no before this kind of tracking, so the owner should take advice on it before spending heavily on adverts.
 
 Names, exact addresses and anything typed are never sent. The town is turned into a state on the visitor's own device. Keep it that way when adding events. If you add a new kind of data, update the privacy page in the same change.

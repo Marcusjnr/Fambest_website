@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
-import { TrackingChoice } from "@/components/ask-to-track";
+import { TrackingChoice } from "@/components/tracking-choice";
 import { site, telLink } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Privacy and tracking choices",
-  description: "What FamBest records when you visit this website, why, and how to say no.",
+  description: "What FamBest records when you visit this website, why, and how to turn it off.",
 };
 
 const recorded = [
@@ -25,14 +25,14 @@ export default function Privacy() {
       <main id="main" className="wrap pt-36 pb-24">
         <h1 className="text-h2 text-forest">Your visit, and what we record</h1>
         <p className="mt-6 max-w-2xl text-lead text-moss">
-          We ask before we record anything. If you say no, the website works exactly the same and you can
-          still order.
+          We record how people use this website, so we can make it and our adverts better. You can turn
+          that off here. The website works exactly the same without it, and you can still order.
         </p>
 
         <h2 className="mt-14 text-h3 text-forest">Your choice</h2>
         <TrackingChoice />
 
-        <h2 className="mt-14 text-h3 text-forest">If you say yes, we record</h2>
+        <h2 className="mt-14 text-h3 text-forest">What we record</h2>
         <ul className="mt-5 max-w-2xl list-disc space-y-3 pl-5 text-moss marker:text-green">
           {recorded.map((r) => (
             <li key={r}>{r}</li>
@@ -53,10 +53,10 @@ export default function Privacy() {
           number in your browser.
         </p>
 
-        <h2 className="mt-14 text-h3 text-forest">Changed your mind?</h2>
+        <h2 className="mt-14 text-h3 text-forest">How to stop it</h2>
         <p className="mt-5 max-w-2xl text-moss">
-          Press “No, thank you” above. Recording stops at once and the small file is removed from your
-          browser. If you have a question about your information, call{" "}
+          Press “Turn recording off” above. Recording stops at once in this browser and the small file is
+          removed. If your browser is set to “do not track”, recording is already off. If you have a question about your information, call{" "}
           <a href={telLink} className="textlink whitespace-nowrap text-green">
             {site.phoneDisplay}
           </a>
