@@ -2,9 +2,9 @@
 // Nothing is loaded, stored or sent until the visitor says yes. See docs/analytics.md.
 import type { Mixpanel } from "mixpanel-browser";
 
-// The project token only lets a browser send events in. It is public by design and cannot read data.
-const LIVE_TOKEN = "b85bc1394185abf9fe2c5ad4ea303757";
-const TEST_TOKEN = process.env.NEXT_PUBLIC_MIXPANEL_TOKEN ?? "";
+// Set in Vercel, for Production. It is built into the page, so a change needs a new deployment.
+// Without it the visitor is not asked and nothing is tracked.
+const TOKEN = process.env.NEXT_PUBLIC_MIXPANEL_TOKEN ?? "";
 const API_HOST = process.env.NEXT_PUBLIC_MIXPANEL_HOST ?? "https://api-eu.mixpanel.com";
 
 // Change this whenever the words on the page change, so old and new copy can be compared.
@@ -25,10 +25,9 @@ const listeners = new Set<() => void>();
 /* Consent */
 
 function token() {
-  if (TEST_TOKEN) return TEST_TOKEN;
   const host = window.location.hostname;
   const isPreview = host.endsWith(".vercel.app") && host !== "fambest-website.vercel.app";
-  return host === "localhost" || host === "127.0.0.1" || isPreview ? "" : LIVE_TOKEN;
+  return isPreview ? "" : TOKEN;
 }
 
 // A browser set to "do not track" has already answered, so we don't ask.

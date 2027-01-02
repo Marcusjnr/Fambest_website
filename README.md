@@ -29,6 +29,6 @@ Some photos are licensed CC BY or CC BY-SA, which requires credit. If you keep t
 
 ## Analytics
 
-The site uses Mixpanel (EU), and only after a visitor says yes. Nothing is tracked on localhost or preview deployments. To test locally, set `NEXT_PUBLIC_MIXPANEL_TOKEN` to a test project. When you change the words on the page, change `COPY_VERSION` in `src/lib/analytics.ts` too, so old and new copy can be compared.
+The site uses Mixpanel (EU), and only after a visitor says yes. The project token comes from `NEXT_PUBLIC_MIXPANEL_TOKEN`, set in Vercel for Production only. After changing it, deploy again. Without it nothing is tracked, which is the normal state on localhost and previews. To test locally, set it to a test project's token. When you change the words on the page, change `COPY_VERSION` in `src/lib/analytics.ts` too, so old and new copy can be compared.
 
 If you add a section to the home page, give it `data-section` and `data-angle` so its reading time is measured.
