@@ -7,6 +7,7 @@ import egusi from "@/images/dish-egusi.jpg";
 import efo from "@/images/dish-efo.jpg";
 import moinMoin from "@/images/dish-moin-moin.jpg";
 import plantain from "@/images/dish-plantain.jpg";
+import { journey, track } from "@/lib/analytics";
 
 const dishes = [
   {
@@ -41,6 +42,13 @@ export function Kitchen() {
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
   const dish = dishes[active];
 
+  function choose(i: number) {
+    setActive(i);
+    if (i === active) return;
+    journey.dishes.add(dishes[i].name);
+    track("dish_viewed", { dish: dishes[i].name, dishes_viewed_so_far: journey.dishes.size });
+  }
+
   function onKeyDown(e: React.KeyboardEvent) {
     const move: Record<string, number> = {
       ArrowDown: active + 1,
@@ -53,7 +61,7 @@ export function Kitchen() {
     if (!(e.key in move)) return;
     e.preventDefault();
     const next = (move[e.key] + dishes.length) % dishes.length;
-    setActive(next);
+    choose(next);
     tabs.current[next]?.focus();
   }
 
@@ -103,7 +111,7 @@ export function Kitchen() {
               aria-selected={i === active}
               aria-controls="dish-panel"
               tabIndex={i === active ? 0 : -1}
-              onClick={() => setActive(i)}
+              onClick={() => choose(i)}
               className={`py-2 text-left font-display text-h3 font-semibold underline decoration-[3px] underline-offset-[0.28em] transition-colors duration-200 ${
                 i === active
                   ? "text-forest decoration-green"

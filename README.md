@@ -19,9 +19,16 @@ npm run build && npm start
 | Brand colours and type sizes | `src/app/globals.css` |
 | Photos | `src/images` (keep the filename to swap one) |
 | Photo credits | `src/lib/credits.ts` |
+| What is tracked, and how | `src/lib/analytics.ts`, explained in `docs/analytics.md` |
 
 Set `NEXT_PUBLIC_SITE_URL` (for example `https://your-domain.com`) before going live, so share images and the sitemap use the right address.
 
 Orders are not stored. The form opens WhatsApp with the message already written, addressed to the number in `site.ts`.
 
 Some photos are licensed CC BY or CC BY-SA, which requires credit. If you keep those photos, keep the `/photo-credits` page.
+
+## Analytics
+
+The site uses Mixpanel (EU), and only after a visitor says yes. Nothing is tracked on localhost or preview deployments. To test locally, set `NEXT_PUBLIC_MIXPANEL_TOKEN` to a test project. When you change the words on the page, change `COPY_VERSION` in `src/lib/analytics.ts` too, so old and new copy can be compared.
+
+If you add a section to the home page, give it `data-section` and `data-angle` so its reading time is measured.

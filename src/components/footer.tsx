@@ -4,7 +4,7 @@ import { Logo } from "./logo";
 
 export function Footer() {
   return (
-    <footer className="bg-forest text-white">
+    <footer data-place="footer" className="bg-forest text-white">
       <div className="wrap grid gap-12 py-16 md:grid-cols-12 md:py-20">
         <div className="md:col-span-6">
           <Logo className="h-auto w-[210px]" />
@@ -14,7 +14,7 @@ export function Footer() {
         </div>
         <nav aria-label="Footer" className="flex flex-col items-start gap-3 md:col-span-3">
           {navLinks.map((l) => (
-            <Link key={l.href} href={l.href} className="hover:underline hover:underline-offset-4">
+            <Link key={l.href} href={l.href} data-cta={`menu: ${l.label}`} className="hover:underline hover:underline-offset-4">
               {l.label}
             </Link>
           ))}
@@ -26,6 +26,9 @@ export function Footer() {
           </a>
           <Link href="/photo-credits" className="mt-4 text-white/85 hover:underline hover:underline-offset-4">
             Photo credits
+          </Link>
+          <Link href="/privacy" className="text-white/85 hover:underline hover:underline-offset-4">
+            Privacy and tracking choices
           </Link>
         </div>
       </div>

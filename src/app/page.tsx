@@ -57,7 +57,7 @@ export default function Home() {
       <Header overGreen />
       <main id="main">
         {/* Hero */}
-        <section className="relative isolate overflow-hidden bg-green text-white">
+        <section data-section="hero" data-angle="family trust" className="relative isolate overflow-hidden bg-green text-white">
           <Frond sway={10} className="absolute -bottom-40 -left-40 -z-10 h-[30rem] rotate-[24deg] text-lime/25 max-xl:hidden" />
           <Frond sway={8} className="absolute -top-16 left-[24%] -z-10 h-[17rem] rotate-[165deg] text-lime/20 max-lg:hidden" />
           <Frond sway={9} className="absolute top-6 -right-20 -z-10 h-[20rem] -rotate-[24deg] text-lime/25 lg:hidden" />
@@ -77,10 +77,10 @@ export default function Home() {
                   water, and we don’t sell what we wouldn’t cook with.
                 </p>
                 <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-4">
-                  <a href="#order" className="btn bg-butter text-forest hover:bg-white">
+                  <a href="#order" data-cta="order" className="btn bg-butter text-forest hover:bg-white">
                     Order palm oil
                   </a>
-                  <a href="#how-we-make-it" className="textlink text-lg">
+                  <a href="#how-we-make-it" data-cta="see how we make it" className="textlink text-lg">
                     See how we make it
                   </a>
                 </div>
@@ -121,7 +121,7 @@ export default function Home() {
         </section>
 
         {/* Why it matters */}
-        <section id="our-oil" className="wrap grid items-center gap-12 py-20 md:grid-cols-12 md:gap-8 lg:py-32">
+        <section id="our-oil" data-section="why it matters" data-angle="fear of fake oil" className="wrap grid items-center gap-12 py-20 md:grid-cols-12 md:gap-8 lg:py-32">
           <div className="md:col-span-7 lg:col-span-6">
             <h2 className="text-h2 text-forest">Most of us have bought a bad one before.</h2>
             <div className="mt-7 max-w-xl space-y-5 text-lead text-moss">
@@ -152,7 +152,7 @@ export default function Home() {
         </section>
 
         {/* The oil itself */}
-        <section aria-labelledby="one-ingredient">
+        <section aria-labelledby="one-ingredient" data-section="one ingredient" data-angle="purity">
           <OilBand>
             <div className="wrap flex min-h-[46rem] items-end pt-72 pb-52 md:min-h-[52rem] md:items-center md:justify-end md:pt-28">
               <div className="md:w-[46%]">
@@ -169,7 +169,7 @@ export default function Home() {
         </section>
 
         {/* How it is made */}
-        <section id="how-we-make-it" className="wrap pt-12 pb-24 lg:pt-16 lg:pb-36">
+        <section id="how-we-make-it" data-section="how we make it" data-angle="process and craft" className="wrap pt-12 pb-24 lg:pt-16 lg:pb-36">
           <h2 className="max-w-3xl text-h2 text-forest">Good oil takes patience. Here is how we do it.</h2>
 
           <ol className="mt-14 grid gap-16 lg:mt-20 lg:grid-cols-12 lg:gap-x-8 lg:gap-y-0">
@@ -232,14 +232,14 @@ export default function Home() {
         </section>
 
         {/* Kitchen */}
-        <section className="bg-butter">
+        <section data-section="kitchen" data-angle="cooking and recipes" className="bg-butter">
           <div className="wrap py-20 lg:py-28">
             <Kitchen />
           </div>
         </section>
 
         {/* Our word */}
-        <section className="bg-forest text-white lg:grid lg:grid-cols-12">
+        <section data-section="our word" data-angle="promise to your children" className="bg-forest text-white lg:grid lg:grid-cols-12">
           <div className="relative aspect-5/4 lg:col-span-7 lg:aspect-auto lg:min-h-[46rem]">
             <Image
               src={family}
@@ -264,7 +264,7 @@ export default function Home() {
         </section>
 
         {/* Coming next */}
-        <section id="coming-next" className="wrap py-20 lg:py-32">
+        <section id="coming-next" data-section="coming next" data-angle="new products" className="wrap py-20 lg:py-32">
           <div className="max-w-3xl">
             <h2 className="text-h2 text-forest">We started with palm oil. The rest of your kitchen is next.</h2>
             <p className="mt-6 max-w-2xl text-lead text-moss">
@@ -293,6 +293,7 @@ export default function Home() {
               </p>
               <a
                 href={whatsappLink("Hello FamBest, please tell me when your rice is ready.")}
+                data-interest="rice"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="textlink mt-4 inline-block text-green"
@@ -320,6 +321,7 @@ export default function Home() {
               </p>
               <a
                 href={whatsappLink("Hello FamBest, please tell me when your groundnut oil is ready.")}
+                data-interest="groundnut oil"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="textlink mt-4 inline-block text-green"
@@ -331,13 +333,13 @@ export default function Home() {
         </section>
 
         {/* Order */}
-        <section id="order" className="relative isolate overflow-hidden bg-green text-white">
+        <section id="order" data-section="order" data-angle="ordering is easy" className="relative isolate overflow-hidden bg-green text-white">
           <Frond sway={11} className="absolute -right-24 -bottom-24 -z-10 h-[34rem] -rotate-[20deg] text-lime/20" />
           <Order />
         </section>
 
         {/* Questions */}
-        <section id="questions" className="wrap grid gap-10 py-20 lg:grid-cols-12 lg:py-32">
+        <section id="questions" data-section="questions" data-angle="buyer doubts" className="wrap grid gap-10 py-20 lg:grid-cols-12 lg:py-32">
           <div className="lg:col-span-4">
             <h2 className="text-h2 text-forest">Questions, answered plainly</h2>
             <p className="mt-5 max-w-sm text-moss">

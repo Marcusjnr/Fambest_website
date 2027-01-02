@@ -38,11 +38,12 @@ export function Header({ overGreen = false }: { overGreen?: boolean }) {
 
   return (
     <header
+      data-place="header"
       className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
         light ? "text-white" : "bg-white text-green"
       }`}
     >
-      <div className="wrap flex h-18 items-center gap-6">
+      <div className="wrap flex h-18 items-center gap-3 sm:gap-6">
         <Link href="/" aria-label="FamBest home" className="shrink-0 xl:mr-4">
           <Logo className="h-auto w-[148px]" />
         </Link>
@@ -51,6 +52,7 @@ export function Header({ overGreen = false }: { overGreen?: boolean }) {
             <Link
               key={l.href}
               href={l.href}
+              data-cta={`menu: ${l.label}`}
               className={`font-semibold underline decoration-transparent decoration-2 underline-offset-8 transition-colors duration-200 hover:decoration-current ${
                 light ? "" : "text-ink"
               }`}
@@ -62,7 +64,8 @@ export function Header({ overGreen = false }: { overGreen?: boolean }) {
         <div className="ml-auto flex items-center gap-2">
           <Link
             href="/#order"
-            className={`btn min-h-11! px-5! text-base! ${
+            data-cta="order"
+            className={`btn min-h-11! px-4! text-base! sm:px-5! ${
               light ? "bg-white text-green hover:bg-butter hover:text-forest" : "bg-green text-white hover:bg-forest"
             }`}
           >
@@ -94,6 +97,7 @@ export function Header({ overGreen = false }: { overGreen?: boolean }) {
             <Link
               key={l.href}
               href={l.href}
+              data-cta={`menu: ${l.label}`}
               onClick={() => setOpen(false)}
               className="py-3 font-display text-3xl font-bold text-forest"
             >

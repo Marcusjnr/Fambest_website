@@ -1,7 +1,9 @@
 "use client";
 
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { useState } from "react";
+import { useRef, useState } from "react";
+import { journey, lead, track } from "@/lib/analytics";
+import { stateFrom } from "@/lib/places";
 import { site, telLink, whatsappLink } from "@/lib/site";
 import { Keg } from "./keg";
 
@@ -19,10 +21,11 @@ function place(i: number, shown: number) {
 function readSize(typed: string) {
   const text = typed.trim().replace(/\s+/g, " ");
   const litres = text.match(/^(\d{1,3}(?:\.\d)?) ?(?:l|lt|ltrs?|lit(?:re|er)s?)?\.?$/i)?.[1];
-  if (!litres) return { text, label: undefined };
+  if (!litres) return { text, label: undefined, litres: undefined };
   return {
     text: `${litres} ${Number(litres) === 1 ? "litre" : "litres"}`,
     label: litres.length < 4 ? `${litres}L` : undefined,
+    litres: Number(litres),
   };
 }
 
@@ -32,12 +35,38 @@ export function Order() {
   const [name, setName] = useState("");
   const [place_, setPlace] = useState("");
   const reduce = useReducedMotion();
+  const fieldsSent = useRef(new Set<string>());
 
   const shown = Math.min(count, SHOWN);
   const kegWidth = shown === 1 ? "62cqw" : shown === 2 ? "46cqw" : "32cqw";
   const kegs = `${count} ${count === 1 ? "keg" : "kegs"}`;
   const wanted = readSize(size);
-  const set = (n: number) => setCount(Math.max(1, Math.min(MAX, n)));
+  const set = (n: number) => {
+    began("number of kegs");
+    setCount(Math.max(1, Math.min(MAX, n)));
+  };
+
+  // What was ordered is counted. The name, and the exact words typed, are not.
+  const order = () => ({
+    kegs: count,
+    size_litres: wanted.litres,
+    total_litres: wanted.litres && wanted.litres * count,
+    size_was: !wanted.text ? "empty" : wanted.litres ? "a number of litres" : "other words",
+    delivery_state: stateFrom(place_),
+    gave_name: name.trim() !== "",
+  });
+
+  function began(field: string) {
+    if (journey.orderStage !== "not started") return;
+    journey.orderStage = "started";
+    track("order_started", { first_field: field });
+  }
+
+  function filled(field: string, value: string) {
+    if (!value.trim() || fieldsSent.current.has(field)) return;
+    fieldsSent.current.add(field);
+    track("order_field_filled", { field });
+  }
 
   const message = [
     `Hello FamBest, I would like to order ${kegs} of palm oil.`,
@@ -60,8 +89,11 @@ export function Order() {
 
         <form
           className="mt-10 max-w-lg"
+          onInvalid={() => track("order_blocked", { reason: "no size typed", ...order() })}
           onSubmit={(e) => {
             e.preventDefault();
+            journey.orderStage = "sent";
+            lead("whatsapp_order", order());
             window.open(whatsappLink(message), "_blank", "noopener");
           }}
         >
@@ -104,7 +136,11 @@ export function Order() {
               What size do you want?
               <input
                 value={size}
-                onChange={(e) => setSize(e.target.value)}
+                onChange={(e) => {
+                  began("size");
+                  setSize(e.target.value);
+                }}
+                onBlur={() => filled("size", size)}
                 required
                 pattern=".*\S.*"
                 title="Type the size you want, for example 10 litres"
@@ -118,7 +154,11 @@ export function Order() {
               Your name
               <input
                 value={name}
-                onChange={(e) => setName(e.target.value)}
+                onChange={(e) => {
+                  began("name");
+                  setName(e.target.value);
+                }}
+                onBlur={() => filled("name", name)}
                 autoComplete="name"
                 maxLength={80}
                 className="mt-2 block h-13 w-full rounded-xl bg-white px-4 font-normal text-ink"
@@ -128,7 +168,11 @@ export function Order() {
               Your town or area
               <input
                 value={place_}
-                onChange={(e) => setPlace(e.target.value)}
+                onChange={(e) => {
+                  began("town");
+                  setPlace(e.target.value);
+                }}
+                onBlur={() => filled("town", place_)}
                 autoComplete="address-level2"
                 maxLength={120}
                 className="mt-2 block h-13 w-full rounded-xl bg-white px-4 font-normal text-ink"
