@@ -3,7 +3,7 @@
 import type { Mixpanel } from "mixpanel-browser";
 
 // The project token only lets a browser send events in. It is public by design and cannot read data.
-const LIVE_TOKEN = "";
+const LIVE_TOKEN = "b85bc1394185abf9fe2c5ad4ea303757";
 const TEST_TOKEN = process.env.NEXT_PUBLIC_MIXPANEL_TOKEN ?? "";
 const API_HOST = process.env.NEXT_PUBLIC_MIXPANEL_HOST ?? "https://api-eu.mixpanel.com";
 
